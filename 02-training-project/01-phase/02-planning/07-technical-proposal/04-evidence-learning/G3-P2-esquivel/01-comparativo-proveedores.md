@@ -51,7 +51,7 @@ $$\text{TCO}_{36M,\text{Cloud}} = \text{Despliegue }(M10) + \text{Licencias OSS}
 
 ## 2. Categoría 2 — Hardware Operativo en Mostrador de Caja (`FT-04` Línea Base `v1.0`)
 
-### 2.1 Alternativas Reales Evaluadas (`MercadoLibre Colombia`, Consulta Verificada `2026-12-03`)
+### 2.1 Alternativas Reales Evaluadas (`MercadoLibre Colombia`, `Mavin Colombia` y `SAT Store`, Consulta `2026-12-04`)
 
 | Atributo Técnico / Comercial | **Alt. A: Kit Nuevo Mini-PC `N100` (`8GB/256GB`) + Lector `2D` Escritorio** *(Recomendada)* | **Alt. B: Mini-PC Reacondicionado `i5` (`8GB/256GB`) + Pistola `2D` USB** *(Mejor Descartada)* | **Alt. C: Terminal POS Todo-en-Uno Comercial** *(Descartada)* |
 | :--- | :--- | :--- | :--- |
@@ -59,7 +59,7 @@ $$\text{TCO}_{36M,\text{Cloud}} = \text{Despliegue }(M10) + \text{Licencias OSS}
 | **Garantía legal en Colombia** | **`12 meses` equipo nuevo y factura** (`Ley 1480`) | `3 a 6 meses` (desgaste previo de fuente/SSD) | `12 meses` fabricante |
 | **Reemplazo / mantenimiento años 2–3** | `$0` esperado en partes críticas | `~$420.000 COP` estimado (fuente/SSD/cable) | `~$450.000 COP` fuera garantía propietario |
 | **Lectura QR en pantalla móvil** | Sensor `CMOS 2D` omnidireccional `< 300 ms` | Sensor básico (exige enfoque manual) | Depende de módulo integrado |
-| **Enlace Verificado (`HTTP 200`, `2026-12-03`)** | [Mini-PC Intel N100 8GB/256GB](https://listado.mercadolibre.com.co/mini-pc-intel-n100-8gb-256gb) · [Lector QR 2D USB](https://listado.mercadolibre.com.co/lector-codigo-qr-2d-usb) | [Mini-PC Reacondicionado i5](https://listado.mercadolibre.com.co/mini-pc-reacondicionado-i5) · [Lector QR 2D USB](https://listado.mercadolibre.com.co/lector-codigo-qr-2d-usb) | [Terminal POS Todo en Uno](https://listado.mercadolibre.com.co/terminal-pos-todo-en-uno) |
+| **Enlace Verificado (`HTTP 200`, `2026-12-04`)** | [SAT Mini-PC POS](https://satstore.com.co/esp/punto-de-venta-pos/mini-pc.html) · [Mavin Lector 2D/QR](https://www.mavincolombia.com/lector-de-codigo-de-barras) · [SAT Lectores Mesa](https://satstore.com.co/esp/punto-de-venta-pos/lector-de-codigo-de-barras/de-mesa.html) *(ref. precio COP: [ML Mini-PC N100](https://listado.mercadolibre.com.co/mini-pc-intel-n100-8gb-256gb), [ML Lector 2D](https://listado.mercadolibre.com.co/lector-codigo-qr-2d-usb))* | [SAT Lectores Mano](https://satstore.com.co/esp/punto-de-venta-pos/lector-de-codigo-de-barras/de-mano.html) · [ML Mini-PC i5 Reac.](https://listado.mercadolibre.com.co/mini-pc-reacondicionado-i5) · [ML Lector 2D](https://listado.mercadolibre.com.co/lector-codigo-qr-2d-usb) | [SAT All-in-One 15E2](https://satstore.com.co/esp/aio-elo-15e2-j1900-ram-4gb-disco-120gb-ssd-no-os.html) · [ML Terminal POS AiO](https://listado.mercadolibre.com.co/terminal-pos-todo-en-uno) |
 
 ### 2.2 Matriz Ponderada Categoría 2 (`Suma de Pesos = 100 %`, Escala `1,0` a `5,0` — `=SUMPRODUCT` en Excel)
 
