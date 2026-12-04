@@ -48,8 +48,8 @@
 | **1** | **ID de Ficha** | `FT-02` |
 | **2** | **Nombre Genérico del Recurso** | Motor de Base de Datos Relacional SQL Administrado con Respaldo Cifrado |
 | **3** | **Categoría / Tipo** | Base de Datos Administrada (Servicio PaaS Relacional ACID) |
-| **4** | **Versión y Estado** | `v1.0` — Línea Base Piloto (`RPO <= 24 h`) |
-| **5** | **Fecha y Horizonte** | `2026-12-03` · Operación continua `36` meses |
+| **4** | **Versión y Estado** | `v1.1` — Ajustada post-Acta `B5` (`SUG-02`: `RPO <= 12 h`, línea base `v1.0: <= 24 h`) |
+| **5** | **Fecha y Horizonte** | `2026-12-04` · Operación continua `36` meses |
 | **6** | **Objetivo y Alcance en Nuvora** | Alojar el esquema normalizado en `3FN` (`11` tablas, `70` columnas, `15` claves foráneas, `6` `UNIQUE`, `15` `CHECK`, `3` índices) de `G2-P2`, soportando transacciones atómicas y bitácora inmutable. |
 | **7** | **Cantidad y Unidad de Medida** | `1` instancia de base de datos relacional administrada con `40 GB` de almacenamiento SSD/NVMe. |
 | **8** | **Características Técnicas Mínimas** | `6` atributos medibles verificables (ver subtabla `8. Características Técnicas Mínimas Medibles (FT-02)` abajo). |
@@ -58,7 +58,7 @@
 | **11** | **RNF Asociados (`G1`/`G2`)** | `RNF01` (Eficiencia filtro `$COP`), `RNF02` (Seguridad acceso cifrado), `RNF04` (Fiabilidad transaccional `FOR UPDATE`), `RNF06` (Disponibilidad `>= 99,0 %`), `RNF09` (Cumplimiento `Ley 1581` — `usuarios.autoriza_datos`). |
 | **12** | **Normativa Aplicable** | `Ley 1581 de 2012` + `Decreto 1074 de 2015` (arts. `2.2.2.25.5.1` y `2.2.2.25.5.2`); `Ley 1273 de 2009`; `ISO/IEC 27001:2022`. |
 | **13** | **Supuestos y Exclusiones** | **Supuestos:** crecimiento proyectado `<= 8,5 GB` en `36` meses (`> 4x` margen en `40 GB`). **Exclusiones:** sin réplica multi-región activa-activa (innecesaria para piloto de `1` sede). |
-| **14** | **Garantía, Soporte y RPO/RTO** | Respaldo automático diario cifrado (`02:00 COT`, retención `30` días) con **`RPO <= 24 h`** y **`RTO <= 30 min`**, más prueba mensual documentada de recuperación. |
+| **14** | **Garantía, Soporte y RPO/RTO** | Respaldo automático cifrado cada **`12 h` (`02:00` y `12:00 COT`, retención `30` días)** tras ajuste `SUG-02` en `B5` *(línea base `v1.0`: `02:00 COT` / `RPO <= 24 h`)*, alcanzando **`RPO <= 12 h`** y **`RTO <= 30 min`**, más prueba mensual documentada de recuperación. |
 | **15** | **Observaciones y Trazabilidad** | `G2-P2` ([01-modelo-conceptual.md](../../../06-architecture/04-evidence-learning/G2-P2-esquivel/01-modelo-conceptual.md), [02-modelo-logico.md](../../../06-architecture/04-evidence-learning/G2-P2-esquivel/02-modelo-logico.md), [05-script-creacion-nuvora.sql](../../../06-architecture/04-evidence-learning/G2-P2-esquivel/05-script-creacion-nuvora.sql)), `G3-P1` (`A4`, `A5`, `A6`), `G3-P2` (`B1`, `B2-08`). Responsable: Líder Backend / BD. |
 
 #### `8.` Características Técnicas Mínimas Medibles (`FT-02`)
@@ -69,8 +69,8 @@
 | `2` | Memoria RAM dedicada | `>= 1` | GB RAM | Consulta en consola del servicio PaaS (`>= 1024 MiB`). |
 | `3` | Almacenamiento SSD asignado | `>= 40` | GB SSD | Verificación de cuota de disco asignada en proveedor. |
 | `4` | Aislamiento de red | Subred privada únicamente (`0` acceso `:5432` desde Internet) | estado puerto | Escaneo externo (`nmap` / `nc`) verificando puerto cerrado. |
-| `5` | Cifrado de copias de seguridad | `AES-256` en respaldo diario con retención `>= 30` | días / cifrado | Auditoría de política de backups y verificación de archivo cifrado. |
-| `6` | Disponibilidad y tiempo recuperación | `>= 99,0 %` mensual · `RPO <= 24 h` · `RTO <= 30 min` | % / horas / min | SLA del servicio + cronometraje de simulacro mensual de restauración. |
+| `5` | Cifrado de copias de seguridad | `AES-256` en respaldo cada `12 h` con retención `>= 30` | días / cifrado | Auditoría de política de backups (`02:00` y `12:00 COT`) y verificación de archivo cifrado. |
+| `6` | Disponibilidad y tiempo recuperación | `>= 99,0 %` mensual · **`RPO <= 12 h`** *(v1.1 post-`B5`)* · `RTO <= 30 min` | % / horas / min | SLA del servicio + cronometraje de simulacro mensual de restauración. |
 
 ---
 
@@ -86,7 +86,7 @@
 | **6** | **Objetivo y Alcance en Nuvora** | Ejecutar el proxy inverso `HTTPS`, servir los activos SPA (`AppWebVisitanteLocatario`, `ValidadorCajaUI`), correr la API (`ServicioAutenticacionSeguridad`, `ServicioCatalogoPromociones`, `MotorCuponesCanje`) y emitir enlaces `RF03` vía relay `SMTP/API TLS :587`. |
 | **7** | **Cantidad y Unidad de Medida** | `1` instancia virtual privada (`VPS Linux`) con `1` dirección `IPv4` pública fija dedicada. |
 | **8** | **Características Técnicas Mínimas** | `6` atributos medibles verificables (ver subtabla `8. Características Técnicas Mínimas Medibles (FT-03)` abajo). |
-| **9** | **Compatibilidad, Interfaces y Protocolos** | Compatible con contenedores `OCI/Docker`, `systemd` o `PM2`; puertos entrantes `:443` y `:80 -> 443`, `SSH :22` por llave; salida interna `:5432` hacia `FT-02`, salida `TCP/TLS :587` (o `:443`) hacia proveedor `SMTP/API` transaccional (`RF03`, ya que Lightsail bloquea `:25` saliente) y `NTP` UDP `:123`. |
+| **9** | **Compatibilidad, Interfaces y Protocolos** | Compatible con contenedores `OCI/Docker`, `systemd` o `PM2`; puertos entrantes `:443` y `:80 -> 443`, `SSH :22` por llave; salida interna `:5432` hacia `FT-02`, salida `TCP/TLS :587` (o `:443`) hacia proveedor `SMTP/API` transaccional (`RF03`, ya que los proveedores VPS/cloud estándar bloquean `:25` saliente) y `NTP` UDP `:123`. |
 | **10** | **Criterios de Aceptación y Prueba** | a) Escaneo externo confirmando únicamente puertos `:80/:443` expuestos al público.<br>b) Certificado `TLS 1.3` activo y envío verificado de correo `RF03` por `:587`.<br>c) Prueba de carga con `20` usuarios concurrentes (**margen `+33 %`** sobre los `15` pico de Variante A) manteniendo RAM `< 75 %` (`~1,41 GB < 2 GB`) y CPU `< 65 %`. |
 | **11** | **RNF Asociados (`G1`/`G2`)** | `RNF01` (Eficiencia `< 1,5 s`), `RNF02` (Seguridad TLS 1.3), `RNF06` (Disponibilidad `>= 99,0 %` operando `24/7`), `RNF07` (Mantenibilidad capas), `RNF08` (Tolerancia a fallos). |
 | **12** | **Normativa Aplicable** | `Ley 1581 de 2012` + `Decreto 1074 de 2015` (seguridad en tránsito y transmisión internacional); `Ley 1273 de 2009`; `OWASP Top 10`. |
@@ -114,10 +114,10 @@
 | **1** | **ID de Ficha** | `FT-04` |
 | **2** | **Nombre Genérico del Recurso** | Estación Compacta de Mostrador + Lector Óptico de Códigos 2D/QR para Punto de Canje |
 | **3** | **Categoría / Tipo** | Hardware Operativo en Sitio (`NodoCliente — ValidadorCajaUI`) |
-| **4** | **Versión y Estado** | `v1.0` — Línea Base Piloto (`1` estación + `1` lector óptico) |
-| **5** | **Fecha y Horizonte** | `2026-12-03` · Vida útil proyectada `>= 36` meses |
+| **4** | **Versión y Estado** | `v1.1` — Ajustada post-Acta `B5` (`SUG-01`: `1` estación + **`2` lectores ópticos 2D**, desde `1` en `v1.0`) |
+| **5** | **Fecha y Horizonte** | `2026-12-04` · Vida útil proyectada `>= 36` meses |
 | **6** | **Objetivo y Alcance en Nuvora** | Proveer al mostrador piloto de San Pedro Plaza una terminal estable para ejecutar `ValidadorCajaUI` (`CU-10` y `CU-11`, requisitos `RF16`–`RF18`) y leer códigos QR desde la pantalla del celular del visitante en menos de `0,5 s`. |
-| **7** | **Cantidad y Unidad de Medida** | `1` unidad de estación compacta de cómputo (`Mini-PC`) + `1` unidad de lector óptico 2D/QR `USB HID` (`1` kit completo por punto de validación piloto). |
+| **7** | **Cantidad y Unidad de Medida** | `1` unidad de estación compacta de cómputo (`Mini-PC`) + **`2` unidades de lector óptico 2D/QR `USB HID`** (`1` principal + `1` respaldo inmediato en caja tras `SUG-01` de `Acta B5`; línea base `v1.0`: `1` lector). |
 | **8** | **Características Técnicas Mínimas** | `7` atributos medibles verificables (ver subtabla `8. Características Técnicas Mínimas Medibles (FT-04)` abajo). |
 | **9** | **Compatibilidad, Interfaces y Protocolos** | Ejecuta navegador moderno (`Chrome/Edge/Chromium`) sobre `Linux Desktop` o `Windows 11 OEM` preinstalado en el equipo nuevo sin sobrecosto; el lector `USB HID` opera como emulador estándar de teclado (`token + Enter`) sin instalar drivers propietarios sobre `ValidadorCajaUI`. |
 | **10** | **Criterios de Aceptación y Prueba** | a) `20` lecturas seguidas de QR de Nuvora en pantallas de `3` smartphones distintos (brillo bajo, alto y vidrio templado) en `< 1,0 s` c/u.<br>b) Verificación física de puertos, red Ethernet/Wi-Fi y factura con garantía escrita en Colombia `>= 12` meses. |
